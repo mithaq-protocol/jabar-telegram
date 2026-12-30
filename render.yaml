@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: jabar-telegram
+    runtime: python
+    plan: free
+    buildCommand: echo ok
+    startCommand: python3 -m bot.app
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_BOT_USERNAME
+        sync: false
+      - key: DATABRICKS_HOST
+        sync: false
+      - key: DATABRICKS_TOKEN
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: JABAR_BRAIN_URL
+        sync: false
