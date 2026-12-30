@@ -1,0 +1,21 @@
+name: unzip
+"on": [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-actions[bot]'
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          if [ ! -f jabar-telegram.zip ]; then echo "no zip"; exit 0; fi
+          unzip -o jabar-telegram.zip
+          ls -la
+          if [ -d jabar-telegram ]; then cp -a jabar-telegram/. ./; rm -rf jabar-telegram; fi
+          rm -f jabar-telegram.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Extract jabar-telegram to root" || exit 0
+          git push
