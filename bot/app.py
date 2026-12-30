@@ -85,7 +85,7 @@ def handle_update(update, conn=None, token=None, opener=None, env=None):
                 r=brain.ask(f"أنت {role} في سرب جبّار. مهمة: {arg}\nقدّم مساهمتك باختصار قوي.",
                             env=env, system=brain.SYSTEM+f" دورك: {role}.")
                 out.append(f"🔹 *{role}:*\n{r['text'][:600]}")
-                if r["mode"]=="mock": break
+                if r["mode"] in ("mock","queued"): break
             reply("🐝 *سرب جبّار*\n\n"+"\n\n".join(out))
             store.add_points(conn,u["id"],5)
     elif cmd=="/ask" or not cmd:

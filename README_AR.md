@@ -31,3 +31,9 @@
 python3 -m bot.app   # http://localhost:8092/health
 python3 -m unittest discover tests
 ```
+
+## عقل مجاني فوري بلا مفتاح (pollinations-free)
+بلا أي مفتاح يجيب البوت الآن عبر Pollinations المجاني كبديل أخير قبل رسالة
+"غير موصول"، موسوماً `pollinations-free` تحت الرد. حدّ المجهول: **طلب واحد
+كل 45 ثانية** — ما زاد يتلقى رسالة انتظار عربية بعدّاد. أي عقل خاص/مفتاح
+يتقدم عليه. إيقافه: `JABAR_POLLINATIONS=off`.

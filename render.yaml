@@ -18,3 +18,6 @@ services:
         sync: false
       - key: JABAR_BRAIN_URL
         sync: false
+      # Free no-key fallback pollinations-free is ON by default (1 req/45s).
+      - key: JABAR_POLLINATIONS
+        sync: false
